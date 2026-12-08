@@ -1,0 +1,21 @@
+name: Desktop build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux-qt6:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt 6 SDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qt6-base-dev qt6-base-dev-tools ninja-build
+      - name: Configure
+        run: cmake -S desktop -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

@@ -1,0 +1,4 @@
+# CMake/Ninja are convenient cross-platform build tools.
+# Qt 6 development headers/libraries are installed via the platform SDK/package manager.
+cmake>=3.21,<4
+ninja>=1.11

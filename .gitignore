@@ -1,0 +1,10 @@
+# Local Python tooling and Qt/CMake builds
+.venv/
+build/
+cmake-build-*/
+qt-core/build/
+
+# Local editor files
+.DS_Store
+.vscode/
+.idea/

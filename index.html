@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101214" />
+  <title>知序 · 学术写作工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="知序首页">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>知序</strong><small>ACADEMIC STUDIO</small></span>
+      </a>
+      <div class="profile-switch"><div class="avatar avatar-mint">林</div><div class="profile-meta"><strong>林同学</strong><small>个人工作区</small></div><span class="chevron">⌄</span></div>
+      <label class="search-box"><span>⌕</span><input id="globalSearch" placeholder="搜索文档..." /><kbd>⌘ K</kbd></label>
+      <div class="nav-label">工作台</div>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span>总览</button>
+        <button class="nav-item" data-page="rewrite"><span class="nav-icon">✳</span>写作润色 <span class="nav-badge">NEW</span></button>
+        <button class="nav-item" data-page="documents"><span class="nav-icon">▤</span>我的文档</button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span>处理记录</button>
+      </nav>
+      <div class="nav-label settings-label">偏好设置</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="providers"><span class="nav-icon">⌘</span>模型与 API</button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>设置</button>
+        <button class="nav-item" data-page="help"><span class="nav-icon">ⓘ</span>帮助中心</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><div class="plan-head"><span>✦</span><span>写作空间</span><span class="plan-tag">FREE</span></div><p>你的灵感值得更大的空间。</p><button id="upgradeBtn" class="upgrade-btn">了解 Pro 计划 <span>↗</span></button></div>
+        <div class="sidebar-footer"><div class="avatar avatar-lilac">知</div><div><strong>知序写作助手</strong><small>所有灵感，都有迹可循</small></div><button class="dots" aria-label="更多">···</button></div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div class="crumbs"><span>工作区</span><span class="crumb-slash">/</span><strong id="crumbCurrent">总览</strong></div>
+        <div class="top-actions"><span class="saved-status"><i></i>自动保存已开启</span><button class="icon-button" id="themeBtn" title="切换外观">◐</button><button class="icon-button" title="快捷键">⌘</button><button class="icon-button notification-trigger" title="通知">♧<b></b></button><div class="avatar avatar-photo">林</div></div>
+      </header>
+      <div class="page-content" id="pageContent"></div>
+      <footer class="workspace-footer"><span>知序 · 专注于更好的学术表达</span><span>你的内容仅用于本次处理 <b>·</b> <a href="#privacy">隐私说明</a></span></footer>
+    </section>
+
+    <aside class="right-rail">
+      <div class="rail-heading"><div><h3>动态</h3><p>工作区的最新进展</p></div><button class="dots">···</button></div>
+      <div class="activity-list" id="activityList">
+        <div class="activity-item"><span class="activity-icon mint-icon">✦</span><div><p>欢迎来到知序</p><small>开始你的第一次润色之旅</small></div><time>现在</time></div>
+        <div class="activity-item"><span class="activity-icon violet-icon">▤</span><div><p>API 密钥由你保管</p><small>配置专属模型，数据更安心</small></div><time>提示</time></div>
+        <div class="activity-item"><span class="activity-icon amber-icon">↗</span><div><p>让表达更贴近你的声音</p><small>保留观点、术语与引用格式</small></div><time>指南</time></div>
+      </div>
+      <div class="rail-divider"></div>
+      <div class="rail-heading compact"><div><h3>快速开始</h3><p>三步进入状态</p></div></div>
+      <div class="quick-list">
+        <button class="quick-item" data-page="providers"><span class="quick-number">01</span><span><strong>连接你的 AI</strong><small>兼容 OpenAI 格式 API</small></span><span class="quick-arrow">↗</span></button>
+        <button class="quick-item" data-page="rewrite"><span class="quick-number">02</span><span><strong>粘贴一段草稿</strong><small>支持中文与英文文本</small></span><span class="quick-arrow">↗</span></button>
+        <button class="quick-item" data-page="documents"><span class="quick-number">03</span><span><strong>保存写作成果</strong><small>本地浏览器安全保存</small></span><span class="quick-arrow">↗</span></button>
+      </div>
+      <div class="rail-note"><span class="note-spark">✳</span><div><strong>保持学术诚信</strong><p>润色是为了更清晰地表达你的思考。请核对事实、引用，并遵守学校规范。</p></div></div>
+      <div class="rail-bottom"><span class="online-dot"></span>系统运行正常 <span class="rail-bottom-right">v0.1.0</span></div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
